@@ -83,6 +83,13 @@ def _llamar_gemini(prompt):
         return r.json()["candidates"][0]["content"]["parts"][0]["text"]
     except httpx.TimeoutException:
         raise AgentError("LLM_TIMEOUT", "El modelo no respondió a tiempo")
+    except httpx.HTTPStatusError as e:
+        detalle = ""
+        try:
+            detalle = e.response.json().get("error", {}).get("message", "")[:200]
+        except Exception:
+            pass
+        raise AgentError("LLM_ERROR", "Gemini respondió HTTP %d: %s" % (e.response.status_code, detalle))
     except Exception as e:
         raise AgentError("LLM_ERROR", "Fallo al llamar al modelo: %s" % type(e).__name__)
 
