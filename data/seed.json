@@ -1,0 +1,39 @@
+{
+  "plantillas_copy": [
+    {"id": "PL-PROMO-COM", "intencion": "promocionar", "tono": "comercial", "estructura": "Gancho llamativo + oferta tal como viene en el contexto + vigencia + invitación a la acción"},
+    {"id": "PL-PROMO-CER", "intencion": "promocionar", "tono": "cercano", "estructura": "Saludo cercano + beneficio + oferta del contexto + vigencia"},
+    {"id": "PL-INFO-COM", "intencion": "informar", "tono": "comercial", "estructura": "Titular claro + dato principal del contexto + invitación a consultar"},
+    {"id": "PL-LANZ-COM", "intencion": "lanzar", "tono": "comercial", "estructura": "Anuncio de novedad + producto del contexto + beneficio + invitación a conocerlo"},
+    {"id": "PL-DEF", "intencion": "default", "tono": "comercial", "estructura": "Titular + mensaje principal basado en el contexto + invitación a la acción"}
+  ],
+  "ctas": [
+    {"intencion": "promocionar", "texto": "Visítanos hoy"},
+    {"intencion": "promocionar", "texto": "Escríbenos por mensaje directo"},
+    {"intencion": "informar", "texto": "Consúltanos por mensaje directo"},
+    {"intencion": "lanzar", "texto": "Sé de los primeros en conocerlo"},
+    {"intencion": "default", "texto": "Escríbenos"}
+  ],
+  "hashtags_banco": [
+    {"rubro": "general", "tag": "#Oferta", "temporada": null, "peso": 5},
+    {"rubro": "general", "tag": "#Promo", "temporada": null, "peso": 4},
+    {"rubro": "general", "tag": "#FinDeSemana", "temporada": "finde", "peso": 4},
+    {"rubro": "general", "tag": "#Venezuela", "temporada": null, "peso": 3},
+    {"rubro": "general", "tag": "#CompraLocal", "temporada": null, "peso": 3},
+    {"rubro": "calzado", "tag": "#Calzado", "temporada": null, "peso": 5},
+    {"rubro": "calzado", "tag": "#Sneakers", "temporada": null, "peso": 4},
+    {"rubro": "ropa", "tag": "#Moda", "temporada": null, "peso": 5},
+    {"rubro": "ropa", "tag": "#OutfitDelDia", "temporada": null, "peso": 3},
+    {"rubro": "general", "tag": "#BlackFriday", "temporada": "blackfriday", "peso": 4},
+    {"rubro": "general", "tag": "#Navidad", "temporada": "navidad", "peso": 4}
+  ],
+  "reglas_antialucinacion": [
+    {
+      "id": "RAL-001",
+      "activa": true,
+      "max_caption": 2200,
+      "max_hashtags": 15,
+      "palabras_prohibidas": ["gratis", "garantizado", "100% seguro", "el mejor del mundo", "sin riesgo", "curativo", "milagroso"],
+      "descripcion": "Solo datos presentes en el contexto; cifras nuevas se rechazan"
+    }
+  ]
+}
